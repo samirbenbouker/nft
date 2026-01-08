@@ -1,6 +1,292 @@
-Happy SVG:
-data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjAwIDIwMCIgd2lkdGg9IjQwMCIgIGhlaWdodD0iNDAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgZmlsbD0ieWVsbG93IiByPSI3OCIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPGcgY2xhc3M9ImV5ZXMiPgogICAgPGNpcmNsZSBjeD0iNzAiIGN5PSI4MiIgcj0iMTIiLz4KICAgIDxjaXJjbGUgY3g9IjEyNyIgY3k9IjgyIiByPSIxMiIvPgogIDwvZz4KICA8cGF0aCBkPSJtMTM2LjgxIDExNi41M2MuNjkgMjYuMTctNjQuMTEgNDItODEuNTItLjczIiBzdHlsZT0iZmlsbDpub25lOyBzdHJva2U6IGJsYWNrOyBzdHJva2Utd2lkdGg6IDM7Ii8+Cjwvc3ZnPg==
+# 🖼️ NFT Collection (Foundry + OpenZeppelin)
+## 📌 Overview
 
-Sad SVG:
-data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAyNHB4IiBoZWlnaHQ9IjEwMjRweCIgdmlld0JveD0iMCAwIDEwMjQgMTAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cGF0aCBmaWxsPSIjMzMzIiBkPSJNNTEyIDY0QzI2NC42IDY0IDY0IDI2NC42IDY0IDUxMnMyMDAuNiA0NDggNDQ4IDQ0OCA0NDgtMjAwLjYgNDQ4LTQ0OFM3NTkuNCA2NCA1MTIgNjR6bTAgODIwYy0yMDUuNCAwLTM3Mi0xNjYuNi0zNzItMzcyczE2Ni42LTM3MiAzNzItMzcyIDM3MiAxNjYuNiAzNzIgMzcyLTE2Ni42IDM3Mi0zNzIgMzcyeiIvPgogIDxwYXRoIGZpbGw9IiNFNkU2RTYiIGQ9Ik01MTIgMTQwYy0yMDUuNCAwLTM3MiAxNjYuNi0zNzIgMzcyczE2Ni42IDM3MiAzNzIgMzcyIDM3Mi0xNjYuNiAzNzItMzcyLTE2Ni42LTM3Mi0zNzItMzcyek0yODggNDIxYTQ4LjAxIDQ4LjAxIDAgMCAxIDk2IDAgNDguMDEgNDguMDEgMCAwIDEtOTYgMHptMzc2IDI3MmgtNDguMWMtNC4yIDAtNy44LTMuMi04LjEtNy40QzYwNCA2MzYuMSA1NjIuNSA1OTcgNTEyIDU5N3MtOTIuMSAzOS4xLTk1LjggODguNmMtLjMgNC4yLTMuOSA3LjQtOC4xIDcuNEgzNjBhOCA4IDAgMCAxLTgtOC40YzQuNC04NC4zIDc0LjUtMTUxLjYgMTYwLTE1MS42czE1NS42IDY3LjMgMTYwIDE1MS42YTggOCAwIDAgMS04IDguNHptMjQtMjI0YTQ4LjAxIDQ4LjAxIDAgMCAxIDAtOTYgNDguMDEgNDguMDEgMCAwIDEgMCA5NnoiLz4KICA8cGF0aCBmaWxsPSIjMzMzIiBkPSJNMjg4IDQyMWE0OCA0OCAwIDEgMCA5NiAwIDQ4IDQ4IDAgMSAwLTk2IDB6bTIyNCAxMTJjLTg1LjUgMC0xNTUuNiA2Ny4zLTE2MCAxNTEuNmE4IDggMCAwIDAgOCA4LjRoNDguMWM0LjIgMCA3LjgtMy4yIDguMS03LjQgMy43LTQ5LjUgNDUuMy04OC42IDk1LjgtODguNnM5MiAzOS4xIDk1LjggODguNmMuMyA0LjIgMy45IDcuNCA4LjEgNy40SDY2NGE4IDggMCAwIDAgOC04LjRDNjY3LjYgNjAwLjMgNTk3LjUgNTMzIDUxMiA1MzN6bTEyOC0xMTJhNDggNDggMCAxIDAgOTYgMCA0OCA0OCAwIDEgMC05NiAweiIvPgo8L3N2Zz4=
+This repository contains two **ERC721 NFT implementations** built with **Solidity** and **Foundry**:
 
+1. **BasicNft** – a minimal ERC721 contract with manually assigned token URIs
+2. **MoodNft** – a fully on-chain dynamic NFT whose metadata and image change based on an internal **mood state**
+
+The project also includes:
+
+* **Unit tests**
+* **Integration tests**
+* **Deployment & interaction scripts**
+
+All contracts are built on top of **OpenZeppelin** standards.
+
+---
+
+## 🧱 Tech Stack
+
+* Solidity `^0.8.30`
+* Foundry (Forge, Anvil)
+* OpenZeppelin ERC721
+* Base64-encoded on-chain metadata
+* SVG-based NFT images
+
+---
+
+## 📂 Project Structure
+
+```
+.
+├── script/
+│   ├── DeployBasicNft.s.sol
+│   ├── DeployMoodNft.s.sol
+│   └── Interactions.s.sol
+│
+├── src/
+│   ├── BasicNft.sol
+│   └── MoodNft.sol
+│
+├── test/
+│   ├── unit/
+│   │   └── MoodNftTest.t.sol
+│   └── integration/
+│       ├── BasicNftTest.t.sol
+│       └── MoodNftIntegrationTest.t.sol
+│
+└── README.md
+```
+
+---
+
+## 🐶 Contract: `BasicNft.sol`
+
+### 🎯 Purpose
+
+`BasicNft` is a **minimal ERC721 implementation** designed to demonstrate:
+
+* NFT minting
+* Token ID management
+* Manual token URI storage
+
+It is ideal as a **learning example** or a foundation for more advanced NFTs.
+
+---
+
+### 🔑 Key Characteristics
+
+* Inherits from `ERC721`
+* Uses an internal token counter
+* Stores token URIs in a mapping
+
+```solidity
+mapping(uint256 => string) private sTokenIdToUri;
+```
+
+---
+
+### 🧩 Minting
+
+```solidity
+function mintNft(string memory _tokenUri) public
+```
+
+Behavior:
+
+1. Assigns a URI to the current token ID
+2. Safely mints the NFT to `msg.sender`
+3. Increments the token counter
+
+---
+
+### 🌐 Metadata
+
+```solidity
+function tokenURI(uint256 tokenId) public view override returns (string memory)
+```
+
+* Returns the stored URI for each token
+* Metadata is **off-chain** (e.g., IPFS / Arweave)
+
+---
+
+## 😊 Contract: `MoodNft.sol`
+
+### 🎯 Purpose
+
+`MoodNft` is a **dynamic, fully on-chain NFT** whose metadata and image change depending on the NFT’s **mood**.
+
+This contract demonstrates:
+
+* Dynamic NFTs
+* On-chain Base64-encoded metadata
+* SVG-based images stored as URIs
+
+---
+
+### 🔐 Mood System
+
+```solidity
+enum Mood {
+    HAPPY,
+    SAD
+}
+```
+
+Each token has a mood stored in:
+
+```solidity
+mapping(uint256 => Mood) private sTokenIdToMood;
+```
+
+---
+
+### 🧩 Minting
+
+```solidity
+function mintNft() public
+```
+
+* Mints a new NFT to the caller
+* Sets the initial mood to `HAPPY`
+
+---
+
+### 🔄 Flipping Mood
+
+```solidity
+function flipMood(uint256 tokenId) public
+```
+
+Rules:
+
+* Only the **owner** of the NFT can flip its mood
+* Reverts with a custom error if called by a non-owner
+
+```solidity
+error MoodNft__CantFlipMoodIfNotOwner();
+```
+
+Mood logic:
+
+* `HAPPY → SAD`
+* `SAD → HAPPY`
+
+---
+
+### 🖼️ On-Chain Metadata (`tokenURI`)
+
+The metadata is generated **entirely on-chain** and Base64-encoded:
+
+```solidity
+data:application/json;base64,...
+```
+
+Includes:
+
+* Name
+* Description
+* Attributes
+* SVG image (happy or sad)
+
+The image changes dynamically depending on the token’s mood.
+
+---
+
+### 🧠 Base URI Override
+
+```solidity
+function _baseURI() internal pure override returns (string memory)
+```
+
+Returns:
+
+```
+data:application/json;base64,
+```
+
+This enables fully on-chain metadata without relying on external storage.
+
+---
+
+## 🧪 Testing Strategy
+
+### Unit Tests
+
+* Focused on **MoodNft internal logic**
+* Mood initialization
+* Mood flipping
+* Access control
+
+📁 `test/unit/MoodNftTest.t.sol`
+
+---
+
+### Integration Tests
+
+* NFT minting
+* Token ownership
+* Metadata correctness
+* End-to-end flows
+
+📁 `test/integration/`
+
+* `BasicNftTest.t.sol`
+* `MoodNftIntegrationTest.t.sol`
+
+---
+
+## 📜 Scripts
+
+### 🚀 Deployment Scripts
+
+* `DeployBasicNft.s.sol`
+* `DeployMoodNft.s.sol`
+
+Used to deploy contracts on:
+
+* Local Anvil
+* Testnets
+* Mainnet (with proper configuration)
+
+---
+
+### 🔁 Interaction Script
+
+* `Interactions.s.sol`
+
+Used for:
+
+* Minting NFTs
+* Flipping moods
+* Manual contract interaction
+
+---
+
+## ▶️ Running the Project
+
+### Install dependencies
+
+```bash
+forge install
+```
+
+### Run all tests
+
+```bash
+forge test
+```
+
+### Run verbose tests
+
+```bash
+forge test -vvv
+```
+
+### Deploy locally
+
+```bash
+anvil
+forge script script/DeployBasicNft.s.sol --rpc-url http://localhost:8545 --broadcast
+```
+
+---
+
+## 🔐 Security & Best Practices
+
+* Uses OpenZeppelin ERC721 standard
+* Custom errors for gas efficiency
+* Safe minting with `_safeMint`
+* Clear separation between unit and integration tests
